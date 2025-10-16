@@ -84,7 +84,7 @@ async def test_gemini_balance_embedder():
         # 创建嵌入客户端
         config = GeminiEmbedderConfig(
             api_key=api_key,
-            embedding_model="embedding-001",
+            embedding_model="gemini-embedding-001",
             base_url=base_url
         )
         

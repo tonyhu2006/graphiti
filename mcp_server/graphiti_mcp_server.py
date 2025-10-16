@@ -80,7 +80,7 @@ DEFAULT_EMBEDDER_MODEL = 'text-embedding-3-small'
 # Gemini defaults
 DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash'
 SMALL_GEMINI_MODEL = 'gemini-2.5-flash-lite-preview-06-17'
-DEFAULT_GEMINI_EMBEDDER_MODEL = 'embedding-001'
+DEFAULT_GEMINI_EMBEDDER_MODEL = 'gemini-embedding-001'
 
 # Semaphore limit for concurrent Graphiti operations.
 # Decrease this if you're experiencing 429 rate limit errors from your LLM provider.
@@ -496,7 +496,7 @@ class GraphitiEmbedderConfig(BaseModel):
             )
         else:
             # Determine API key based on model type
-            if model and model.startswith('embedding'):  # Gemini embedding models
+            if model and ('embedding' in model.lower() and 'gemini' in model.lower()):  # Gemini embedding models
                 api_key = os.environ.get('GOOGLE_API_KEY')
             else:
                 api_key = os.environ.get('OPENAI_API_KEY')
@@ -541,7 +541,7 @@ class GraphitiEmbedderConfig(BaseModel):
                 return None
         else:
             # Check if this is a Gemini embedding model
-            if self.model and self.model.startswith('embedding'):  # Gemini embedding models
+            if self.model and ('embedding' in self.model.lower() and 'gemini' in self.model.lower()):  # Gemini embedding models
                 if not GEMINI_AVAILABLE:
                     logger.error('Gemini support not available. Install with: pip install "graphiti-core[google-genai]"')
                     return None
